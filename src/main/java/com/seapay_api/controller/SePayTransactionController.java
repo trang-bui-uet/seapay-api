@@ -1,9 +1,8 @@
-package com.example.seapay_api;
+package com.seapay_api.controller;
 
-import com.example.seapay_api.model.SePayTransactionEntity;
-import com.example.seapay_api.service.SePayTransactionService;
+import com.seapay_api.model.SePayTransactionEntity;
+import com.seapay_api.service.SePayTransactionService;
 import java.util.List;
-import java.util.Map;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,16 +11,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
-public class HelloController {
+public class SePayTransactionController {
     private final SePayTransactionService sePayTransactionService;
 
-    public HelloController(final SePayTransactionService sePayTransactionService) {
+    public SePayTransactionController(final SePayTransactionService sePayTransactionService) {
         this.sePayTransactionService = sePayTransactionService;
-    }
-
-    @GetMapping("/hello")
-    public Map<String, String> getHelloMessage() {
-        return Map.of("message", "Hello from Seapay API");
     }
 
     @GetMapping(value = "/html", produces = MediaType.TEXT_HTML_VALUE)
@@ -40,18 +34,18 @@ public class HelloController {
         htmlBuilder.append("<h1>SePay Webhook Transactions</h1>");
         htmlBuilder.append("<p>Total: ").append(transactions.size()).append("</p>");
         htmlBuilder.append("<table><thead><tr>");
-        htmlBuilder.append("<th><span class=\"header-en\">Transaction ID</span><span class=\"header-zh\">(交易ID)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Gateway</span><span class=\"header-zh\">(银行网关)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Transaction Date</span><span class=\"header-zh\">(交易时间)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Account Number</span><span class=\"header-zh\">(账号)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Payment Code</span><span class=\"header-zh\">(支付代码)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Transfer Content</span><span class=\"header-zh\">(转账内容)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Transfer Type</span><span class=\"header-zh\">(交易类型)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Transfer Amount</span><span class=\"header-zh\">(交易金额)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Accumulated Balance</span><span class=\"header-zh\">(账户余额)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Sub Account</span><span class=\"header-zh\">(子账户)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">Reference Code</span><span class=\"header-zh\">(参考代码)</span></th>");
-        htmlBuilder.append("<th><span class=\"header-en\">SMS Description</span><span class=\"header-zh\">(短信描述)</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(交易ID)</span><span class=\"header-en\">Transaction ID</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(银行网关)</span><span class=\"header-en\">Gateway</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(交易时间)</span><span class=\"header-en\">Transaction Date</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(账号)</span><span class=\"header-en\">Account Number</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(支付代码)</span><span class=\"header-en\">Payment Code</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(转账内容)</span><span class=\"header-en\">Transfer Content</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(交易类型)</span><span class=\"header-en\">Transfer Type</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(交易金额)</span><span class=\"header-en\">Transfer Amount</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(账户余额)</span><span class=\"header-en\">Accumulated Balance</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(子账户)</span><span class=\"header-en\">Sub Account</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(参考代码)</span><span class=\"header-en\">Reference Code</span></th>");
+        htmlBuilder.append("<th><span class=\"header-zh\">(短信描述)</span><span class=\"header-en\">SMS Description</span></th>");
         htmlBuilder.append("</tr></thead><tbody>");
         for (final SePayTransactionEntity transaction : transactions) {
             htmlBuilder.append("<tr>");

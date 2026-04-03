@@ -1,8 +1,8 @@
-package com.example.seapay_api;
+package com.seapay_api.controller;
 
-import com.example.seapay_api.config.SePayWebhookProperties;
-import com.example.seapay_api.model.SePayWebhookRequest;
-import com.example.seapay_api.service.SePayTransactionService;
+import com.seapay_api.config.SePayWebhookProperties;
+import com.seapay_api.model.SePayWebhookRequest;
+import com.seapay_api.service.SePayTransactionService;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

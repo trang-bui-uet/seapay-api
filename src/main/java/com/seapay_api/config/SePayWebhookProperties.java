@@ -1,4 +1,4 @@
-package com.example.seapay_api.config;
+package com.seapay_api.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

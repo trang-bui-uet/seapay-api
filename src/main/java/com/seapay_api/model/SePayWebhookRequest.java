@@ -1,4 +1,4 @@
-package com.example.seapay_api.model;
+package com.seapay_api.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

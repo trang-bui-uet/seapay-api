@@ -1,6 +1,6 @@
-package com.example.seapay_api.repository;
+package com.seapay_api.repository;
 
-import com.example.seapay_api.model.SePayTransactionEntity;
+import com.seapay_api.model.SePayTransactionEntity;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 

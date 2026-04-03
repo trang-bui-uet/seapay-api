@@ -1,8 +1,8 @@
-package com.example.seapay_api.service;
+package com.seapay_api.service;
 
-import com.example.seapay_api.model.SePayTransactionEntity;
-import com.example.seapay_api.model.SePayWebhookRequest;
-import com.example.seapay_api.repository.SePayTransactionRepository;
+import com.seapay_api.model.SePayTransactionEntity;
+import com.seapay_api.model.SePayWebhookRequest;
+import com.seapay_api.repository.SePayTransactionRepository;
 import java.time.Instant;
 import java.util.List;
 import org.springframework.stereotype.Service;
